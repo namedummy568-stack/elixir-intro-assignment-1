@@ -1,0 +1,23 @@
+name: Create Submission Artifact
+
+on:
+  push:
+    branches:
+      - main # or master, depending on the default branch
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Create submission zip
+      run: zip -r submission.zip . -x ".git/*" "node_modules/*"
+
+    - name: Upload submission artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: submission
+        path: submission.zip
